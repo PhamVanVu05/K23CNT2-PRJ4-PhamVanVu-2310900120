@@ -36,6 +36,7 @@ public class Nhom7SecurityConfig {
                                 "/nhom7index.html",
                                 "/nhom7product-detail.html",
                                 "/nhom7cart.html",
+                                "/nhom7checkout.html",
                                 "/nhom7admin.html",
                                 "/nhom7css/**",
                                 "/nhom7js/**",

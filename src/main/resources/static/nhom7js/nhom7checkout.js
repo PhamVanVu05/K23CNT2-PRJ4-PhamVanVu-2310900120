@@ -132,7 +132,7 @@ function setupCheckoutForm() {
 
         // 5. Bắn API lưu vào Database (Đã trỏ đúng đuôi /checkout)
         try {
-            const response = await fetch(`${NHOM7_BASE_URL}/api/orders/checkout`, {
+            const response = await fetch(`${NHOM7_BASE_URL}/orders/checkout`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

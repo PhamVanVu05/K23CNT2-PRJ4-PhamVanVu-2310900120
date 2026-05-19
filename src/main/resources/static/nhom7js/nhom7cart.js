@@ -173,7 +173,7 @@ function nhom7Checkout() {
     const username = localStorage.getItem("nhom7_username");
     if (!username) {
         nhom7ToastCart("Vui lòng đăng nhập để đặt hàng!", "error");
-        setTimeout(() => { window.location.href = "/nhom7login.html"; }, 1500);
+        setTimeout(() => { window.location.href = "nhom7login.html"; }, 1500);
         return;
     }
 
@@ -182,11 +182,8 @@ function nhom7Checkout() {
         nhom7ToastCart("Giỏ hàng đang trống!", "error"); return;
     }
 
-    nhom7ToastCart("✓ Đặt hàng thành công! Cảm ơn bạn đã mua sắm.");
-    setTimeout(() => {
-        localStorage.removeItem("nhom7-cart");
-        window.location.href = "/";
-    }, 2000);
+    // Đã đăng nhập và có hàng -> Chuyển thẳng sang trang điền địa chỉ và gọi API
+    window.location.href = "nhom7checkout.html";
 }
 
 // ── AUTH HEADER ──
