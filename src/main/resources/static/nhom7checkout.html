@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - Skincare Perfect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nhom7css/nhom7style.css">
+    <link rel="stylesheet" href="nhom7css/nhom7checkout.css">
+</head>
+<body>
+<header class="checkout-header">
+    <h1>Skincare Perfect</h1>
+    <p>Hoàn tất đơn hàng của bạn</p>
+</header>
+
+<main class="checkout-container">
+    <div class="checkout-left">
+        <h2>1. Thông tin giao hàng</h2>
+        <form id="checkout-form">
+            <div class="form-group">
+                <label for="shipping-address">Địa chỉ nhận hàng chi tiết (*)</label>
+                <input type="text" id="shipping-address" required placeholder="Ví dụ: Số 123, Đường ABC, Quận XYZ, TP. Hà Nội">
+            </div>
+
+            <div class="form-group">
+                <label for="payment-method">Phương thức thanh toán</label>
+                <select id="payment-method">
+                    <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+                    <option value="BANKING">Chuyển khoản ngân hàng</option>
+                    <option value="MOMO">Thanh toán qua Ví MoMo</option>
+                </select>
+            </div>
+
+            <h2>2. Mã giảm giá</h2>
+            <div class="voucher-group">
+                <input type="text" id="voucher-code" placeholder="Nhập SALE10 hoặc SALE20...">
+                <button type="button" id="apply-voucher-btn">Áp dụng</button>
+            </div>
+
+            <button type="submit" class="btn-submit-order">XÁC NHẬN ĐẶT HÀNG</button>
+        </form>
+    </div>
+
+    <div class="checkout-right">
+        <h2>Tóm tắt đơn hàng</h2>
+        <div id="checkout-items" class="checkout-items-list">
+        </div>
+        <div class="checkout-summary">
+            <div class="summary-row">
+                <span>Tạm tính:</span>
+                <span id="checkout-subtotal">0 VNĐ</span>
+            </div>
+            <div class="summary-row voucher-discount" style="display: none; color: green;">
+                <span>Giảm giá:</span>
+                <span id="checkout-discount">- 0 VNĐ</span>
+            </div>
+            <div class="summary-row total">
+                <span>Tổng thanh toán:</span>
+                <span id="checkout-total">0 VNĐ</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div id="success-overlay" class="overlay hidden">
+    <div class="overlay-content">
+        <h2 style="color: var(--rose-dark);">🎉 Đặt hàng thành công!</h2>
+        <p>Cảm ơn bạn đã tin tưởng Skincare Perfect.</p>
+        <p style="font-size: 14px; color: #666;">Hệ thống đang chuyển hướng về trang chủ...</p>
+    </div>
+</div>
+
+<script src="nhom7js/nhom7api.js"></script>
+<script src="nhom7js/nhom7checkout.js"></script>
+</body>
+</html>

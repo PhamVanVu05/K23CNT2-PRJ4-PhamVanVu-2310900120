@@ -1,0 +1,208 @@
+/* Sử dụng biến màu của hệ thống */
+:root {
+    --rose: #e8547a;
+    --rose-dark: #c43060;
+    --rose-light: #fdf0f4;
+    --ivory: #fdfaf7;
+    --nude: #f0e8e0;
+}
+
+body {
+    background-color: var(--ivory);
+    font-family: 'DM Sans', sans-serif;
+    color: #333;
+    margin: 0;
+}
+
+.checkout-header {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    border-bottom: 1px solid var(--nude);
+}
+
+.checkout-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--rose-dark);
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.checkout-container {
+    display: flex;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.checkout-left {
+    flex: 6;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.checkout-right {
+    flex: 4;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    height: fit-content;
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--rose-dark);
+    border-bottom: 2px solid var(--rose-light);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--rose);
+    box-shadow: 0 0 5px var(--rose-light);
+}
+
+/* Voucher */
+.voucher-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.voucher-group input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.voucher-group button {
+    background: var(--nude);
+    color: var(--rose-dark);
+    font-weight: bold;
+    border: 1px solid var(--rose-light);
+    padding: 0 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.voucher-group button:hover {
+    background: var(--rose-light);
+}
+
+/* Nút Submit */
+.btn-submit-order {
+    width: 100%;
+    background: var(--rose);
+    color: #fff;
+    font-size: 1.1rem;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-submit-order:hover {
+    background: var(--rose-dark);
+}
+
+/* Summary Right Column */
+.checkout-items-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed var(--nude);
+    font-size: 0.95rem;
+}
+
+.checkout-item-name {
+    flex: 1;
+    padding-right: 10px;
+}
+
+.checkout-item-price {
+    font-weight: bold;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+.summary-row.total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--rose-dark);
+    border-top: 2px solid var(--rose-light);
+    padding-top: 15px;
+    margin-top: 10px;
+}
+
+/* Overlay Success */
+.overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: popIn 0.3s ease-out forwards;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

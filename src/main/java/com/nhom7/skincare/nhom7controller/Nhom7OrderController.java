@@ -4,6 +4,7 @@ import com.nhom7.skincare.nhom7entity.Nhom7Order;
 import com.nhom7.skincare.nhom7service.Nhom7OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import com.nhom7.skincare.nhom7dto.Nhom7OrderRequestDTO;
 
 import java.util.List;
 import java.util.Optional;
@@ -50,4 +51,8 @@ public class Nhom7OrderController {
     public void deleteOrder(@PathVariable Long id) {
         nhom7OrderService.deleteOrder(id);
     }
-}
+
+    @PostMapping("/checkout")
+    public Nhom7Order checkoutOrder(@RequestBody Nhom7OrderRequestDTO orderRequestDTO) {
+        return nhom7OrderService.checkout(orderRequestDTO);
+    }}
