@@ -1,126 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng nhập</title>
+    <title>Đăng nhập – Skincare Perfect</title>
     <link rel="stylesheet" href="/nhom7css/nhom7style.css">
     <style>
-        /* Wrapper bọc input + nút mắt */
-        .nhom7-password-wrapper {
-            position: relative;
-            width: 100%;
-            margin-bottom: 14px;
-        }
-
-        /* Input password không bị margin-bottom double */
-        .nhom7-password-wrapper input {
-            margin-bottom: 0 !important;
-            padding-right: 48px !important;
-            box-sizing: border-box;
-            width: 100%;
-        }
-
-        /* Reset HOÀN TOÀN nút mắt khỏi .nhom7-auth-form button */
-        .nhom7-toggle-pw {
-            all: unset !important;
-            position: absolute !important;
-            right: 14px !important;
-            top: 50% !important;
-            transform: translateY(-50%) !important;
-            width: 22px !important;
-            height: 22px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            cursor: pointer !important;
-            color: #bbb !important;
-            background: transparent !important;
-            border: none !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            box-shadow: none !important;
-            transition: color 0.2s ease !important;
-        }
-
-        .nhom7-toggle-pw:hover {
-            color: #e8547a !important;
-            transform: translateY(-50%) !important; /* giữ position khi hover */
-        }
-
-        .nhom7-toggle-pw svg {
-            width: 20px !important;
-            height: 20px !important;
-            display: block !important;
-            pointer-events: none;
-        }
+        .nhom7-password-wrapper { position: relative; width: 100%; margin-bottom: 14px; }
+        .nhom7-password-wrapper input { margin-bottom: 0 !important; padding-right: 48px !important; box-sizing: border-box; width: 100%; }
+        .nhom7-toggle-pw { all: unset !important; position: absolute !important; right: 14px !important; top: 50% !important; transform: translateY(-50%) !important; width: 22px !important; height: 22px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; color: #bbb !important; background: transparent !important; border: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; transition: color 0.2s ease !important; }
+        .nhom7-toggle-pw:hover { color: #e8547a !important; transform: translateY(-50%) !important; }
+        .nhom7-toggle-pw svg { width: 20px !important; height: 20px !important; display: block !important; pointer-events: none; }
+        .nhom7-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: #bbb; font-size: 12px; font-weight: 500; }
+        .nhom7-divider::before, .nhom7-divider::after { content: ''; flex: 1; height: 1px; background: #ede0e8; }
+        .nhom7-social-btns { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+        .nhom7-social-btn { all: unset; display: flex !important; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all .2s; box-sizing: border-box; border: 1.5px solid #e0e0e0 !important; background: #fff !important; color: #333 !important; }
+        .nhom7-social-btn:hover { border-color: #c0c0c0 !important; background: #fafafa !important; transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+        .nhom7-social-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+        .nhom7-social-btn.google:hover { border-color: #4285F4 !important; }
+        .nhom7-social-btn.facebook:hover { border-color: #1877F2 !important; }
+        .nhom7-social-btn:disabled { opacity: .6; cursor: not-allowed; transform: none !important; }
     </style>
 </head>
 <body>
-
 <div class="nhom7-auth-container">
     <form class="nhom7-auth-form">
-
         <h1>Đăng nhập</h1>
-
-        <input
-                type="email"
-                id="nhom7-email"
-                placeholder="Email"
-        >
-
-        <!-- Wrapper chứa input password + nút mắt -->
+        <input type="email" id="nhom7-email" placeholder="Email">
         <div class="nhom7-password-wrapper">
-            <input
-                    type="password"
-                    id="nhom7-password"
-                    placeholder="Mật khẩu"
-            >
-            <button
-                    type="button"
-                    class="nhom7-toggle-pw"
-                    onclick="togglePassword()"
-                    title="Hiện/Ẩn mật khẩu"
-            >
-                <!-- Mắt mở: đang ẩn password -->
-                <svg id="icon-eye"
-                     xmlns="http://www.w3.org/2000/svg"
-                     viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                    <circle cx="12" cy="12" r="3"/>
+            <input type="password" id="nhom7-password" placeholder="Mật khẩu">
+            <button type="button" class="nhom7-toggle-pw" onclick="togglePassword()" title="Hiện/Ẩn mật khẩu">
+                <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
                 </svg>
-                <!-- Mắt gạch: đang hiện password -->
-                <svg id="icon-eye-off"
-                     xmlns="http://www.w3.org/2000/svg"
-                     viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round"
-                     style="display:none;">
+                <svg id="icon-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
                     <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
                     <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
                     <line x1="1" y1="1" x2="23" y2="23"/>
                 </svg>
             </button>
         </div>
-
-        <!-- Nút đăng nhập dùng class riêng để CSS chung vẫn áp dụng -->
-        <button type="button" onclick="nhom7Login()">
-            Đăng nhập
-        </button>
-
-        <p>
-            Chưa có tài khoản?
-            <a href="/nhom7register.html">Đăng ký</a>
-        </p>
-
+        <button type="button" onclick="nhom7Login()">Đăng nhập</button>
+        <div class="nhom7-divider">hoặc đăng nhập với</div>
+        <div class="nhom7-social-btns">
+            <button type="button" class="nhom7-social-btn google" onclick="nhom7LoginGoogle(this)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                Đăng nhập với Google
+            </button>
+            <button type="button" class="nhom7-social-btn facebook" onclick="nhom7LoginFacebook(this)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.269h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" fill="#1877F2"/>
+                </svg>
+                Đăng nhập với Facebook
+            </button>
+        </div>
+        <p>Chưa có tài khoản? <a href="/nhom7register.html">Đăng ký</a></p>
     </form>
 </div>
-
 <script src="/nhom7js/nhom7api.js"></script>
 <script src="/nhom7js/nhom7login.js"></script>
-
 </body>
 </html>

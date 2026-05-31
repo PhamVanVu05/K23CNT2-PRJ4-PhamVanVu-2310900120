@@ -21,6 +21,9 @@ public class Nhom7SecurityConfig {
     @Autowired
     private Nhom7UserDetailService nhom7UserDetailService;
 
+    @Autowired                                      // ← THÊM MỚI
+    private Nhom7OAuth2SuccessHandler oAuth2SuccessHandler;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
@@ -50,7 +53,10 @@ public class Nhom7SecurityConfig {
                         .requestMatchers("/api/orders/**").permitAll()
                         .anyRequest().authenticated()
                 )
-                .userDetailsService(nhom7UserDetailService);
+                .userDetailsService(nhom7UserDetailService)
+                .oauth2Login(oauth2 -> oauth2          // ← THÊM MỚI: cả block này
+                        .successHandler(oAuth2SuccessHandler)
+                );
 
         return http.build();
     }
@@ -62,23 +68,18 @@ public class Nhom7SecurityConfig {
 
     @Bean
     public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration config)
-            throws Exception {
+            AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-
         configuration.addAllowedOrigin("*");
         configuration.addAllowedMethod("*");
         configuration.addAllowedHeader("*");
-
-        UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
-
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
-
         return source;
     }
 }
