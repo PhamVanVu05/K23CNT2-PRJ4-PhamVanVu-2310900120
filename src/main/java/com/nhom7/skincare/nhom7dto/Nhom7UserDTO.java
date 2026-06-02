@@ -16,14 +16,12 @@ public class Nhom7UserDTO {
     @NotBlank(message = "Username cannot be empty")
     private String username;
 
-    @NotBlank(message = "Password cannot be empty")
     private String password;
 
     @NotBlank(message = "Full name cannot be empty")
     private String fullName;
 
     @Email(message = "Invalid email format")
-    @NotBlank(message = "Email cannot be empty")
     private String email;
 
     private String phone;

@@ -11,6 +11,10 @@ public class Nhom7OrderRequestDTO {
     private String orderStatus;
     private String shippingAddress;
     private String paymentMethod;
+
+    private String paymentStatus;
+    private String paymentNote;
+
     private Long voucherId;
     private List<Nhom7OrderDetailRequestDTO> orderDetails;
 }

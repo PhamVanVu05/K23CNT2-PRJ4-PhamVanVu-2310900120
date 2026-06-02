@@ -43,7 +43,8 @@ const sectionTitles = {
     products:   "Quản lý Sản phẩm",
     categories: "Quản lý Danh mục",
     users:      "Quản lý Người dùng",
-    orders:     "Quản lý Đơn hàng"
+    orders:     "Quản lý Đơn hàng",
+    vouchers:   "Quản lý Mã giảm giá"
 };
 
 function nhom7ShowSection(name) {
@@ -56,6 +57,7 @@ function nhom7ShowSection(name) {
     if (name === "categories") nhom7LoadCategories();
     if (name === "users")      nhom7LoadUsers();
     if (name === "orders")     nhom7LoadOrders();
+    if (name === "vouchers") nhom7LoadVouchers();
 }
 
 // ─────────────────────────────────────────────
@@ -611,6 +613,198 @@ async function nhom7SaveOrderStatus() {
 
 document.getElementById("sp-order-modal").addEventListener("click", function (e) { if (e.target === this) nhom7CloseOrderModal(); });
 
+
+let nhom7AllVouchers = [];
+
+async function nhom7LoadVouchers() {
+    try {
+        const res = await fetch("http://localhost:8080/api/vouchers");
+        const vouchers = await res.json();
+
+        nhom7AllVouchers = vouchers;
+        nhom7RenderVoucherTable(vouchers);
+
+    } catch (e) {
+        console.error(e);
+        nhom7Toast("Không thể tải mã giảm giá", "error");
+    }
+}
+
+function nhom7RenderVoucherTable(vouchers) {
+    const tbody = document.getElementById("nhom7-admin-voucher-list");
+    const countEl = document.getElementById("sp-voucher-count");
+
+    if (countEl) countEl.textContent = `${vouchers.length} mã giảm giá`;
+
+    if (!vouchers.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center;padding:40px;color:#aaa;">
+                    Chưa có mã giảm giá nào
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = vouchers.map(v => `
+        <tr>
+            <td><span style="color:#aaa;font-size:13px;">#${v.id}</span></td>
+
+            <td>
+                <div style="font-weight:700;color:#ff4f8b;font-size:14px;">
+                    ${v.code}
+                </div>
+            </td>
+
+            <td>
+                <span style="background:#fff0f5;color:#ff4f8b;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;">
+                    Giảm ${v.discountPercent}%
+                </span>
+            </td>
+
+            <td>${v.quantity}</td>
+
+            <td style="font-size:12px;color:#666;">
+                ${nhom7FormatDate(v.startDate)} → ${nhom7FormatDate(v.endDate)}
+            </td>
+
+            <td>
+                <span class="sp-badge ${v.status ? 'sp-badge--active' : 'sp-badge--inactive'}">
+                    ${v.status ? '● Đang hoạt động' : '● Tạm dừng'}
+                </span>
+            </td>
+
+            <td>
+                <div class="sp-action-btns">
+                    <button class="sp-edit-btn" onclick="nhom7FillVoucherForm(${v.id})">✏ Sửa</button>
+                    <button class="sp-delete-btn" onclick="nhom7DeleteVoucher(${v.id})">✕ Xóa</button>
+                </div>
+            </td>
+        </tr>
+    `).join("");
+}
+
+async function nhom7AddVoucher() {
+    const code = document.getElementById("voucher-code").value.trim().toUpperCase();
+    const discountPercent = Number(document.getElementById("voucher-percent").value);
+    const quantity = Number(document.getElementById("voucher-quantity").value);
+    const startDate = document.getElementById("voucher-start").value;
+    const endDate = document.getElementById("voucher-end").value;
+    const status = document.getElementById("voucher-status").value === "true";
+
+    if (!code || !discountPercent || !quantity || !startDate || !endDate) {
+        nhom7Toast("Vui lòng nhập đầy đủ thông tin mã giảm giá", "error");
+        return;
+    }
+
+    if (discountPercent <= 0 || discountPercent > 100) {
+        nhom7Toast("Phần trăm giảm phải từ 1 đến 100", "error");
+        return;
+    }
+
+    const voucher = {
+        code,
+        discountPercent,
+        quantity,
+        startDate,
+        endDate,
+        status
+    };
+
+    try {
+        await fetch("http://localhost:8080/api/vouchers", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(voucher)
+        });
+
+        nhom7Toast("Thêm mã giảm giá thành công ✓");
+        nhom7ResetVoucherForm();
+        nhom7LoadVouchers();
+
+    } catch (e) {
+        console.error(e);
+        nhom7Toast("Thêm mã giảm giá thất bại", "error");
+    }
+}
+
+function nhom7FillVoucherForm(id) {
+    const v = nhom7AllVouchers.find(item => item.id === id);
+    if (!v) return;
+
+    document.getElementById("voucher-code").value = v.code;
+    document.getElementById("voucher-percent").value = v.discountPercent;
+    document.getElementById("voucher-quantity").value = v.quantity;
+    document.getElementById("voucher-start").value = v.startDate;
+    document.getElementById("voucher-end").value = v.endDate;
+    document.getElementById("voucher-status").value = String(v.status);
+
+    const btn = document.querySelector("#section-vouchers .sp-btn-primary");
+    btn.textContent = "Lưu thay đổi";
+    btn.setAttribute("onclick", `nhom7UpdateVoucher(${id})`);
+}
+
+async function nhom7UpdateVoucher(id) {
+    const voucher = {
+        code: document.getElementById("voucher-code").value.trim().toUpperCase(),
+        discountPercent: Number(document.getElementById("voucher-percent").value),
+        quantity: Number(document.getElementById("voucher-quantity").value),
+        startDate: document.getElementById("voucher-start").value,
+        endDate: document.getElementById("voucher-end").value,
+        status: document.getElementById("voucher-status").value === "true"
+    };
+
+    try {
+        await fetch(`http://localhost:8080/api/vouchers/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(voucher)
+        });
+
+        nhom7Toast("Cập nhật mã giảm giá thành công ✓");
+        nhom7ResetVoucherForm();
+        nhom7LoadVouchers();
+
+    } catch (e) {
+        console.error(e);
+        nhom7Toast("Cập nhật mã giảm giá thất bại", "error");
+    }
+}
+
+async function nhom7DeleteVoucher(id) {
+    if (!confirm("Bạn có chắc muốn xóa mã giảm giá này?")) return;
+
+    try {
+        await fetch(`http://localhost:8080/api/vouchers/${id}`, {
+            method: "DELETE"
+        });
+
+        nhom7Toast("Đã xóa mã giảm giá ✓");
+        nhom7LoadVouchers();
+
+    } catch (e) {
+        console.error(e);
+        nhom7Toast("Xóa mã giảm giá thất bại", "error");
+    }
+}
+
+function nhom7ResetVoucherForm() {
+    document.getElementById("voucher-code").value = "";
+    document.getElementById("voucher-percent").value = "";
+    document.getElementById("voucher-quantity").value = "";
+    document.getElementById("voucher-start").value = "";
+    document.getElementById("voucher-end").value = "";
+    document.getElementById("voucher-status").value = "true";
+
+    const btn = document.querySelector("#section-vouchers .sp-btn-primary");
+    btn.textContent = "+ Thêm mã";
+    btn.setAttribute("onclick", "nhom7AddVoucher()");
+}
 // ─────────────────────────────────────────────
 //  INIT
 // ─────────────────────────────────────────────
@@ -619,4 +813,6 @@ document.getElementById("sp-order-modal").addEventListener("click", function (e)
     await nhom7LoadCategories();
     await nhom7LoadUsers();
     await nhom7LoadOrders();
+    await nhom7LoadVouchers();
 })();
+

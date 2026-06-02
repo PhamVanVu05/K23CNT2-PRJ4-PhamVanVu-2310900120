@@ -66,8 +66,17 @@
             <div class="nhom7-summary-row nhom7-summary-row--voucher">
                 <span>Mã giảm giá</span>
                 <div class="nhom7-voucher-input-wrap">
-                    <input type="text" id="nhom7-voucher-input" placeholder="Nhập mã...">
+                    <input
+                            type="text"
+                            id="nhom7-voucher-input"
+                            placeholder="Nhập mã..."
+                            onclick="nhom7ShowVoucherList()"
+                            onfocus="nhom7ShowVoucherList()"
+                            autocomplete="off"
+                    >
                     <button onclick="nhom7ApplyVoucher()">Áp dụng</button>
+
+                    <div id="nhom7-voucher-list" class="nhom7-voucher-list"></div>
                 </div>
             </div>
             <div class="nhom7-summary-row nhom7-summary-row--discount" id="nhom7-discount-row" style="display:none">

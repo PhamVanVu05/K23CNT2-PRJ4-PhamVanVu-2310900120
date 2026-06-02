@@ -54,6 +54,8 @@ public class Nhom7OrderServiceImpl implements Nhom7OrderService {
         existingOrder.setOrderStatus(order.getOrderStatus());
         existingOrder.setShippingAddress(order.getShippingAddress());
         existingOrder.setPaymentMethod(order.getPaymentMethod());
+        existingOrder.setPaymentStatus(order.getPaymentStatus());
+        existingOrder.setPaymentNote(order.getPaymentNote());
 
         return nhom7OrderRepository.save(existingOrder);
     }
@@ -84,6 +86,16 @@ public class Nhom7OrderServiceImpl implements Nhom7OrderService {
         order.setOrderStatus("PENDING");
         order.setShippingAddress(dto.getShippingAddress());
         order.setPaymentMethod(dto.getPaymentMethod());
+        order.setPaymentStatus(dto.getPaymentStatus());
+        order.setPaymentMethod(dto.getPaymentMethod());
+
+        if (dto.getPaymentStatus() != null) {
+            order.setPaymentStatus(dto.getPaymentStatus());
+        } else {
+            order.setPaymentStatus("UNPAID");
+        }
+
+        order.setPaymentNote(dto.getPaymentNote());
 
         // Lưu đơn hàng vào DB để lấy ID
         Nhom7Order savedOrder = nhom7OrderRepository.save(order);

@@ -206,3 +206,60 @@ h2 {
     from { transform: scale(0.8); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
+
+.payment-qr-box {
+    background: var(--rose-light);
+    border: 1px solid #f4c7d5;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0 25px;
+}
+
+.payment-qr-box h3 {
+    margin: 0 0 15px;
+    color: var(--rose-dark);
+}
+
+.payment-qr-content {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.payment-qr-content img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px solid #f3d3dc;
+}
+
+.payment-qr-info {
+    flex: 1;
+}
+
+.payment-qr-info p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+#confirm-paid-btn {
+    margin-top: 12px;
+    background: var(--rose);
+    color: #fff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#confirm-paid-btn:hover {
+    background: var(--rose-dark);
+}
+
+#confirm-paid-btn.paid {
+    background: #2e9d57;
+}

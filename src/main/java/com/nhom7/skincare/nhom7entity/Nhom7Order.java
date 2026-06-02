@@ -41,4 +41,10 @@ public class Nhom7Order {
 
     @Column(name = "payment_method")
     private String paymentMethod;
+
+    @Column(name = "payment_status")
+    private String paymentStatus;
+
+    @Column(name = "payment_note")
+    private String paymentNote;
 }

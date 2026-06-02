@@ -37,12 +37,16 @@ public class Nhom7SecurityConfig {
                                 "/nhom7login.html",
                                 "/nhom7register.html",
                                 "/nhom7index.html",
+                                "/nhom7user.html",
                                 "/nhom7product-detail.html",
                                 "/nhom7cart.html",
                                 "/nhom7checkout.html",
                                 "/nhom7admin.html",
                                 "/nhom7css/**",
                                 "/nhom7js/**",
+                                "/oauth2/**",
+                                "/login/oauth2/**",
+                                "/login/oauth2/code/**",
                                 "/nhom7images/**"
                         ).permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
@@ -51,6 +55,7 @@ public class Nhom7SecurityConfig {
                         .requestMatchers("/api/brands/**").permitAll()
                         .requestMatchers("/api/users/**").permitAll()
                         .requestMatchers("/api/orders/**").permitAll()
+                        .requestMatchers("/api/vouchers/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .userDetailsService(nhom7UserDetailService)

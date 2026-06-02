@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin tài khoản</title>
+    <link rel="stylesheet" href="/nhom7css/nhom7style.css">
+</head>
+<body>
+
+<header class="nhom7-header">
+    <div class="nhom7-logo">Skincare <em>Perfect</em></div>
+    <nav class="nhom7-nav">
+        <a href="/">Trang chủ</a>
+        <a href="/#nhom7-product-list">Sản phẩm</a>
+        <a href="/nhom7cart.html">Giỏ hàng</a>
+        <div id="nhom7-user-area"></div>
+    </nav>
+</header>
+
+<main class="nhom7-account-page">
+
+    <aside class="nhom7-account-sidebar">
+        <div class="nhom7-account-user">
+            <div>
+                <h3 id="nhom7-sidebar-name">-</h3>
+                <p id="nhom7-sidebar-email">-</p>
+            </div>
+            <div class="nhom7-account-avatar">👤</div>
+        </div>
+
+        <div class="nhom7-account-menu active" onclick="nhom7ShowAccountInfo(this)">👤 Thông tin tài khoản <span>›</span></div>
+        <div class="nhom7-account-menu" onclick="nhom7ShowOrderHistory(this)">🧾 Lịch sử đơn hàng <span>›</span></div>
+        <div class="nhom7-account-menu" onclick="nhom7ShowAddressSection(this)">📍 Địa chỉ đã lưu <span>›</span></div>
+        <div class="nhom7-account-menu">⭐ Đánh giá đơn hàng <span>›</span></div>
+        <div class="nhom7-account-menu">
+            ✉️ Email liên hệ
+            <b>skincareofficialstore@gmail.com</b>
+        </div>
+    </aside>
+
+    <section class="nhom7-account-content">
+
+    <div id="nhom7-account-info-section">
+        <h2>Thông tin tài khoản</h2>
+
+        <div class="nhom7-account-card">
+            <label>Họ tên</label>
+            <input type="text" id="nhom7-fullName">
+
+            <label>Username</label>
+            <input type="text" id="nhom7-username" disabled>
+
+            <label>Email</label>
+            <input type="email" id="nhom7-email">
+
+            <label>Số điện thoại</label>
+            <input type="text" id="nhom7-phone" placeholder="Nhập số điện thoại">
+
+            <button onclick="nhom7UpdateUser()">Cập nhật thông tin</button>
+        </div>
+    </div>
+
+    <div id="nhom7-order-history-section" style="display: none;">
+        <h2>Lịch sử đơn hàng</h2>
+
+        <div class="nhom7-order-search">
+            <input type="text" id="nhom7-order-search-input"
+                   placeholder="Tìm theo mã đơn hàng"
+                   oninput="nhom7SearchOrders()">
+        </div>
+
+        <div class="nhom7-order-tabs">
+            <button class="active" onclick="nhom7FilterOrders('ALL', this)">Tất cả</button>
+            <button onclick="nhom7FilterOrders('PENDING', this)">Chờ xác nhận</button>
+            <button onclick="nhom7FilterOrders('PROCESSING', this)">Chờ lấy hàng</button>
+            <button onclick="nhom7FilterOrders('SHIPPING', this)">Đang giao hàng</button>
+            <button onclick="nhom7FilterOrders('COMPLETED', this)">Đã giao</button>
+            <button onclick="nhom7FilterOrders('RETURNED', this)">Trả hàng</button>
+            <button onclick="nhom7FilterOrders('CANCELLED', this)">Đã huỷ</button>
+        </div>
+
+        <div id="nhom7-order-list"></div>
+    </div>
+
+    <div id="nhom7-address-section" style="display: none;">
+        <h2>Địa chỉ đã lưu</h2>
+
+        <div class="nhom7-account-card">
+            <label>Địa chỉ nhận hàng</label>
+            <textarea id="nhom7-saved-address" placeholder="Nhập địa chỉ nhận hàng"></textarea>
+
+            <button onclick="nhom7UpdateAddress()">Lưu địa chỉ</button>
+        </div>
+    </div>
+
+</section>
+</main>
+
+<script src="/nhom7js/nhom7api.js"></script>
+<script src="/nhom7js/nhom7auth.js"></script>
+<script src="/nhom7js/nhom7user.js"></script>
+
+</body>
+</html>

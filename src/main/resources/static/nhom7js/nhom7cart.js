@@ -20,11 +20,8 @@ function nhom7Fmt(num) {
 let nhom7DiscountPercent = 0;
 let nhom7AppliedVoucher  = "";
 
-// Danh sách voucher hợp lệ (khớp với DB)
-const nhom7Vouchers = {
-    "SALE10": 10,
-    "SALE20": 20
-};
+let nhom7Vouchers = [];
+let nhom7SelectedVoucher = null;
 
 // ── LOAD GIỎ HÀNG ──
 function nhom7LoadCart() {
@@ -146,26 +143,34 @@ function nhom7RemoveItem(index) {
     nhom7LoadCart();
 }
 
-// ── ÁP DỤNG VOUCHER ──
 function nhom7ApplyVoucher() {
     const input = document.getElementById("nhom7-voucher-input");
-    const code  = input?.value.trim().toUpperCase();
+    const code = input?.value.trim().toUpperCase();
 
     if (!code) {
-        nhom7ToastCart("Vui lòng nhập mã giảm giá!", "error"); return;
+        nhom7ToastCart("Vui lòng nhập hoặc chọn mã giảm giá!", "error");
+        return;
     }
 
-    if (nhom7Vouchers[code]) {
-        nhom7DiscountPercent = nhom7Vouchers[code];
-        nhom7AppliedVoucher  = code;
-        nhom7ToastCart(`✓ Áp dụng mã ${code} – Giảm ${nhom7DiscountPercent}%!`);
-        nhom7LoadCart();
-    } else {
+    const voucher = nhom7Vouchers.find(v => v.code === code);
+
+    if (!voucher) {
         nhom7DiscountPercent = 0;
-        nhom7AppliedVoucher  = "";
+        nhom7AppliedVoucher = "";
+        nhom7SelectedVoucher = null;
         nhom7ToastCart("Mã giảm giá không hợp lệ hoặc đã hết hạn!", "error");
         nhom7LoadCart();
+        return;
     }
+
+    nhom7DiscountPercent = voucher.discountPercent;
+    nhom7AppliedVoucher = voucher.code;
+    nhom7SelectedVoucher = voucher;
+
+    localStorage.setItem("nhom7_voucher", JSON.stringify(voucher));
+
+    nhom7ToastCart(`✓ Áp dụng mã ${voucher.code} – Giảm ${voucher.discountPercent}%!`);
+    nhom7LoadCart();
 }
 
 // ── CHECKOUT ──
@@ -220,6 +225,83 @@ function nhom7Logout() {
     window.location.href = "/";
 }
 
+async function nhom7LoadVouchersForCart() {
+    try {
+        const response = await fetch("http://localhost:8080/api/vouchers");
+        const vouchers = await response.json();
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        nhom7Vouchers = vouchers.filter(voucher => {
+            const startDate = new Date(voucher.startDate);
+            const endDate = new Date(voucher.endDate);
+
+            return voucher.status === true
+                && voucher.quantity > 0
+                && startDate <= today
+                && endDate >= today;
+        });
+
+    } catch (error) {
+        console.error(error);
+        nhom7Vouchers = [];
+    }
+}
+
+function nhom7ShowVoucherList() {
+    const list = document.getElementById("nhom7-voucher-list");
+    if (!list) return;
+
+    if (!nhom7Vouchers.length) {
+        list.innerHTML = `
+            <div class="nhom7-voucher-empty">
+                Hiện chưa có mã giảm giá khả dụng
+            </div>
+        `;
+        list.style.display = "block";
+        return;
+    }
+
+    list.innerHTML = nhom7Vouchers.map(voucher => `
+        <div class="nhom7-voucher-item" onclick="nhom7ChooseVoucher('${voucher.code}')">
+            <div class="nhom7-voucher-code">${voucher.code}</div>
+            <div class="nhom7-voucher-desc">
+                Giảm ${voucher.discountPercent}% • Còn ${voucher.quantity} lượt • HSD: ${nhom7FormatVoucherDate(voucher.endDate)}
+            </div>
+        </div>
+    `).join("");
+
+    list.style.display = "block";
+}
+
+function nhom7ChooseVoucher(code) {
+    const voucher = nhom7Vouchers.find(v => v.code === code);
+    if (!voucher) return;
+
+    nhom7SelectedVoucher = voucher;
+    document.getElementById("nhom7-voucher-input").value = voucher.code;
+    document.getElementById("nhom7-voucher-list").style.display = "none";
+}
+
+function nhom7FormatVoucherDate(dateString) {
+    if (!dateString) return "";
+    return new Date(dateString).toLocaleDateString("vi-VN");
+}
+
+document.addEventListener("click", function (event) {
+    const voucherWrap = document.querySelector(".nhom7-voucher-input-wrap");
+    const voucherList = document.getElementById("nhom7-voucher-list");
+
+    if (!voucherWrap || !voucherList) return;
+
+    if (!voucherWrap.contains(event.target)) {
+        voucherList.style.display = "none";
+    }
+});
 // ── INIT ──
-nhom7RenderUserArea();
-nhom7LoadCart();
+(async () => {
+    nhom7RenderUserArea();
+    await nhom7LoadVouchersForCart();
+    nhom7LoadCart();
+})();

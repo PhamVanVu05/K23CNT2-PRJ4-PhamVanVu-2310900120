@@ -107,4 +107,33 @@ function nhom7FilterCategory(categoryName) {
     document.getElementById('nhom7-product-list-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function nhom7SearchProduct() {
+    const keyword = document
+        .getElementById("nhom7-search-input")
+        .value
+        .trim()
+        .toLowerCase();
+
+    if (!keyword) {
+        nhom7RenderProducts(nhom7AllProducts);
+        return;
+    }
+
+    const filtered = nhom7AllProducts.filter(product => {
+        const productName = product.name?.toLowerCase() || "";
+        const brandName = product.brand?.name?.toLowerCase() || "";
+        const categoryName = product.category?.name?.toLowerCase() || "";
+
+        return productName.includes(keyword)
+            || brandName.includes(keyword)
+            || categoryName.includes(keyword);
+    });
+
+    nhom7RenderProducts(filtered);
+
+    document
+        .getElementById("nhom7-product-list-section")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 nhom7LoadProducts();

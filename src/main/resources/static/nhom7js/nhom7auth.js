@@ -1,23 +1,23 @@
 const userArea = document.getElementById("nhom7-user-area");
 
-const username =
-    localStorage.getItem("nhom7_username");
+const userData =
+    JSON.parse(localStorage.getItem("nhom7_user"));
 
-if(username){
+if (userData) {
 
     userArea.innerHTML = `
 
         <div class="nhom7-user-box">
 
             <div class="nhom7-user-icon">
-
+                👤
             </div>
 
             <div class="nhom7-user-info">
 
-                <span>
-                    Tài khoản
-                </span>
+                <a href="/nhom7user.html">
+                    ${userData.fullName}
+                </a>
 
                 <button onclick="nhom7Logout()">
                     Đăng xuất
@@ -29,20 +29,20 @@ if(username){
 
     `;
 
-}else{
+} else {
 
     userArea.innerHTML = `
-
         <a href="/nhom7login.html">
             Đăng nhập
         </a>
-
     `;
 }
 
-function nhom7Logout(){
+function nhom7Logout() {
 
+    localStorage.removeItem("nhom7_user");
     localStorage.removeItem("nhom7_username");
+    localStorage.removeItem("nhom7_role");
     localStorage.removeItem("nhom7-cart");
 
     window.location.href = "/";

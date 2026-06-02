@@ -49,18 +49,16 @@ async function nhom7Login() {
     }
 }
 
-// ── ĐĂNG NHẬP GOOGLE ──
 function nhom7LoginGoogle(btn) {
-    btn.disabled    = true;
+    btn.disabled = true;
     btn.textContent = "Đang chuyển hướng...";
-    window.location.href = `${NHOM7_BASE_URL}/oauth2/authorization/google`;
+    window.location.href = "/oauth2/authorization/google";
 }
 
-// ── ĐĂNG NHẬP FACEBOOK ──
 function nhom7LoginFacebook(btn) {
-    btn.disabled    = true;
+    btn.disabled = true;
     btn.textContent = "Đang chuyển hướng...";
-    window.location.href = `${NHOM7_BASE_URL}/oauth2/authorization/facebook`;
+    window.location.href = "/oauth2/authorization/facebook";
 }
 
 // ── XỬ LÝ REDIRECT SAU OAUTH2 ──

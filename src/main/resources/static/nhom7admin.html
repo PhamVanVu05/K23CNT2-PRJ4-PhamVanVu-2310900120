@@ -37,6 +37,9 @@
             <a class="sp-nav-item" data-section="orders" onclick="nhom7ShowSection('orders')">
                 <span class="sp-nav-icon">◇</span> Đơn hàng
             </a>
+            <a class="sp-nav-item" data-section="vouchers" onclick="nhom7ShowSection('vouchers')">
+                <span class="sp-nav-icon">%</span> Mã giảm giá
+            </a>
         </nav>
         <button class="sp-logout" onclick="nhom7Logout()">⏻ Đăng xuất</button>
     </aside>
@@ -83,6 +86,7 @@
                     <div class="sp-card-bar"></div>
                 </div>
             </div>
+
             <div class="sp-dashboard-bottom">
                 <div class="sp-recent-box">
                     <div class="sp-box-header">
@@ -331,6 +335,77 @@
                         </tr>
                         </thead>
                         <tbody id="nhom7-admin-order-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-vouchers" class="sp-section">
+            <div class="sp-panel">
+                <div class="sp-panel-header">
+                    <h2>✦ Thêm mã giảm giá</h2>
+                </div>
+
+                <div class="sp-cat-form">
+                    <div class="sp-field">
+                        <label>Mã giảm giá</label>
+                        <input type="text" id="voucher-code" placeholder="VD: SKINCARE10">
+                    </div>
+
+                    <div class="sp-field">
+                        <label>Phần trăm giảm (%)</label>
+                        <input type="number" id="voucher-percent" placeholder="10">
+                    </div>
+
+                    <div class="sp-field">
+                        <label>Số lượng</label>
+                        <input type="number" id="voucher-quantity" placeholder="100">
+                    </div>
+
+                    <div class="sp-field">
+                        <label>Ngày bắt đầu</label>
+                        <input type="date" id="voucher-start">
+                    </div>
+
+                    <div class="sp-field">
+                        <label>Ngày kết thúc</label>
+                        <input type="date" id="voucher-end">
+                    </div>
+
+                    <div class="sp-field">
+                        <label>Trạng thái</label>
+                        <select id="voucher-status">
+                            <option value="true">Đang hoạt động</option>
+                            <option value="false">Tạm dừng</option>
+                        </select>
+                    </div>
+
+                    <div class="sp-form-actions">
+                        <button class="sp-btn-primary" onclick="nhom7AddVoucher()">+ Thêm mã</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sp-panel sp-panel--table">
+                <div class="sp-panel-header">
+                    <h2>Danh sách mã giảm giá</h2>
+                    <span class="sp-user-count" id="sp-voucher-count"></span>
+                </div>
+
+                <div class="sp-table-wrap">
+                    <table class="sp-table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Mã</th>
+                            <th>Giảm</th>
+                            <th>Số lượng</th>
+                            <th>Thời gian</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                        </thead>
+                        <tbody id="nhom7-admin-voucher-list"></tbody>
                     </table>
                 </div>
             </div>
